@@ -175,6 +175,12 @@ func main() {
 	// needs both methods registered to get a 200 instead of a 405.
 	mux.HandleFunc("GET /health", healthHandler)
 	mux.HandleFunc("HEAD /health", healthHandler)
+	// Ruta de debug para verificar que Sentry captura errores en este
+	// ambiente/release; sentryHandler (abajo) la recupera y reporta antes de
+	// responder 500. No expone nada sensible: el panic no llega al cliente.
+	mux.HandleFunc("GET /debug-sentry", func(w http.ResponseWriter, r *http.Request) {
+		panic("error de prueba para verificar la integración de Sentry")
+	})
 	mux.HandleFunc("POST /api/auth/register", authHandlers.Register)
 	mux.HandleFunc("POST /api/auth/login", authHandlers.Login)
 	mux.HandleFunc("GET /api/me", authHandlers.RequireAuth(authHandlers.Me))
