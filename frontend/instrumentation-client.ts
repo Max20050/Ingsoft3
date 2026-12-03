@@ -6,6 +6,9 @@ import * as Sentry from "@sentry/nextjs";
 Sentry.init({
   dsn: "https://d80259298b197662c0adb3bcabee2319@o4512292123705344.ingest.us.sentry.io/4512292137730048",
   environment: typeof window !== "undefined" ? window.location.hostname : "unknown",
+  // Inlined at build time by Next.js (NEXT_PUBLIC_ prefix), desde el build
+  // arg que setea el Dockerfile — matchea el release que crea deploy-prod.
+  release: process.env.NEXT_PUBLIC_SENTRY_RELEASE,
   integrations: [Sentry.browserTracingIntegration()],
   tracesSampleRate: 1.0,
 });

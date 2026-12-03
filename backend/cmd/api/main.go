@@ -22,6 +22,11 @@ import (
 	"github.com/Max20050/docuwave/internal/template"
 )
 
+// Set via -ldflags at build time (see Dockerfile's GIT_SHA build arg), so it
+// matches the sha-<sha> image tag the CI pipeline publishes and the Sentry
+// release the deploy-prod job creates for that same commit.
+var gitSHA string
+
 func main() {
 	_ = godotenv.Load("../../.env")
 
@@ -32,6 +37,7 @@ func main() {
 	// Performance would stay empty.
 	if err := sentry.Init(sentry.ClientOptions{
 		Dsn:              os.Getenv("SENTRY_DSN"),
+		Release:          gitSHA,
 		EnableTracing:    true,
 		TracesSampleRate: 1.0,
 	}); err != nil {
