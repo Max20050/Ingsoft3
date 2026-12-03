@@ -7,6 +7,10 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 ARG NEXT_PUBLIC_API_URL=""
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+# El commit que arma esta imagen, embebido en el bundle para que coincida con
+# el release de Sentry que crea el pipeline (ver deploy-prod en ci.yml).
+ARG NEXT_PUBLIC_SENTRY_RELEASE=""
+ENV NEXT_PUBLIC_SENTRY_RELEASE=$NEXT_PUBLIC_SENTRY_RELEASE
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build

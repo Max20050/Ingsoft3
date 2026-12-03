@@ -6,6 +6,7 @@ export function register() {
   // browser.
   Sentry.init({
     dsn: process.env.SENTRY_DSN ?? "",
+    release: process.env.NEXT_PUBLIC_SENTRY_RELEASE,
     tracesSampleRate: 1.0,
   });
 }
