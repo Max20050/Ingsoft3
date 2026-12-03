@@ -16,4 +16,5 @@ func TestHashAndCheckPassword(t *testing.T) {
 	if CheckPassword(hash, "wrong-password") {
 		t.Error("CheckPassword accepted an incorrect password")
 	}
+	t.Fatal("intentional failure to verify CI blocks merging on red pipeline")
 }
